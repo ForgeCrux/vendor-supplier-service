@@ -1,6 +1,6 @@
 [
   {
-    "id": "619365f5-ac75-4891-a236-a2291f7bd36c",
+    "id": "a68bff31-65f3-4d82-aa2d-0ba409f24c3f",
     "microserviceId": "6a7e0b57254dc050c69997f0",
     "title": "[POSITIVE] GET /suppliers",
     "endpoint": "/suppliers",
@@ -47,8 +47,8 @@
     "testType": "unit",
     "status": "ready",
     "generatedBy": null,
-    "createdAt": "2026-08-13T19:55:50.175111689Z",
-    "updatedAt": "2026-08-13T19:55:50.175114048Z",
+    "createdAt": "2026-08-13T20:07:42.229057718Z",
+    "updatedAt": "2026-08-13T20:07:42.229060307Z",
     "assertions": "pm.test(\"Status code is 200\", function() { if(pm.response.code !== 200) throw new Error(\"Expected 200 but got \" + pm.response.code); });",
     "expectedLatencyMs": null,
     "category": "POSITIVE",
@@ -56,7 +56,7 @@
     "generatedByEmail": "admin@forgecrux.com"
   },
   {
-    "id": "86fe9f20-d69d-449a-882b-e9f956dc1592",
+    "id": "467ea146-8dc5-4e48-a87f-fc50b1ae0b89",
     "microserviceId": "6a7e0b57254dc050c69997f0",
     "title": "[PERFORMANCE] GET /suppliers",
     "endpoint": "/suppliers",
@@ -103,8 +103,8 @@
     "testType": "integration",
     "status": "ready",
     "generatedBy": null,
-    "createdAt": "2026-08-13T19:55:50.175140458Z",
-    "updatedAt": "2026-08-13T19:55:50.175140861Z",
+    "createdAt": "2026-08-13T20:07:42.229074279Z",
+    "updatedAt": "2026-08-13T20:07:42.229074866Z",
     "assertions": "pm.test(\"Response time < 2000 ms\", function() { if(pm.response.responseTime > 2000) throw new Error(\"Response time \" + pm.response.responseTime + \"ms exceeds 2000ms\"); });",
     "expectedLatencyMs": 2000,
     "category": "PERFORMANCE",
@@ -112,7 +112,7 @@
     "generatedByEmail": "admin@forgecrux.com"
   },
   {
-    "id": "ac5a9cbc-67eb-41bb-945b-a9c1fcef65a8",
+    "id": "4d6efa75-38c8-42ea-b7e8-3d5b536736ec",
     "microserviceId": "6a7e0b57254dc050c69997f0",
     "title": "[NEGATIVE] GET /suppliers",
     "endpoint": "/suppliers",
@@ -159,8 +159,8 @@
     "testType": "integration",
     "status": "ready",
     "generatedBy": null,
-    "createdAt": "2026-08-13T19:55:50.1752568Z",
-    "updatedAt": "2026-08-13T19:55:50.175258213Z",
+    "createdAt": "2026-08-13T20:07:42.229158883Z",
+    "updatedAt": "2026-08-13T20:07:42.229159345Z",
     "assertions": "pm.test(\"Status code is 400\", function() { if(pm.response.code !== 400) throw new Error(\"Expected 400 but got \" + pm.response.code); });",
     "expectedLatencyMs": null,
     "category": "NEGATIVE",
@@ -168,7 +168,7 @@
     "generatedByEmail": "admin@forgecrux.com"
   },
   {
-    "id": "eeabf4f9-ff03-4640-9315-f1edff1a9891",
+    "id": "22605a90-79d1-42b6-bce2-caba902cbf10",
     "microserviceId": "6a7e0b57254dc050c69997f0",
     "title": "[POSITIVE] POST /suppliers",
     "endpoint": "/suppliers",
@@ -186,8 +186,8 @@
     "testType": "unit",
     "status": "ready",
     "generatedBy": null,
-    "createdAt": "2026-08-13T19:55:50.175306793Z",
-    "updatedAt": "2026-08-13T19:55:50.175307268Z",
+    "createdAt": "2026-08-13T20:07:42.22919883Z",
+    "updatedAt": "2026-08-13T20:07:42.229199283Z",
     "assertions": "pm.test(\"Status code is 201\", function() { if(pm.response.code !== 201) throw new Error(\"Expected 201 but got \" + pm.response.code); });",
     "expectedLatencyMs": null,
     "category": "POSITIVE",
@@ -195,7 +195,7 @@
     "generatedByEmail": "admin@forgecrux.com"
   },
   {
-    "id": "6422c46b-90db-4d55-91e7-6cff40dc0aa8",
+    "id": "98b0871c-2334-437d-ab2d-ad2ce4b22b45",
     "microserviceId": "6a7e0b57254dc050c69997f0",
     "title": "[PERFORMANCE] POST /suppliers",
     "endpoint": "/suppliers",
@@ -213,8 +213,8 @@
     "testType": "integration",
     "status": "ready",
     "generatedBy": null,
-    "createdAt": "2026-08-13T19:55:50.175323364Z",
-    "updatedAt": "2026-08-13T19:55:50.175323756Z",
+    "createdAt": "2026-08-13T20:07:42.229223329Z",
+    "updatedAt": "2026-08-13T20:07:42.229223783Z",
     "assertions": "pm.test(\"Response time < 2000 ms\", function() { if(pm.response.responseTime > 2000) throw new Error(\"Response time \" + pm.response.responseTime + \"ms exceeds 2000ms\"); });",
     "expectedLatencyMs": 2000,
     "category": "PERFORMANCE",
@@ -222,7 +222,7 @@
     "generatedByEmail": "admin@forgecrux.com"
   },
   {
-    "id": "27817fff-cbd7-4326-9e4f-90acadde1bfb",
+    "id": "ebe39065-c591-44fe-a26c-b0689bf7e10e",
     "microserviceId": "6a7e0b57254dc050c69997f0",
     "title": "[POSITIVE] GET /suppliers/{supplierId}",
     "endpoint": "/suppliers/{supplierId}",
@@ -248,8 +248,8 @@
     "testType": "unit",
     "status": "ready",
     "generatedBy": null,
-    "createdAt": "2026-08-13T19:55:50.175337757Z",
-    "updatedAt": "2026-08-13T19:55:50.175338164Z",
+    "createdAt": "2026-08-13T20:07:42.229237378Z",
+    "updatedAt": "2026-08-13T20:07:42.229237751Z",
     "assertions": "pm.test(\"Status code is 200\", function() { if(pm.response.code !== 200) throw new Error(\"Expected 200 but got \" + pm.response.code); });",
     "expectedLatencyMs": null,
     "category": "POSITIVE",
@@ -257,7 +257,7 @@
     "generatedByEmail": "admin@forgecrux.com"
   },
   {
-    "id": "cf4e8fab-665a-412a-934a-6239512e7ec8",
+    "id": "e13a307c-c2b7-4e60-a485-32b7575c62a3",
     "microserviceId": "6a7e0b57254dc050c69997f0",
     "title": "[PERFORMANCE] GET /suppliers/{supplierId}",
     "endpoint": "/suppliers/{supplierId}",
@@ -283,8 +283,8 @@
     "testType": "integration",
     "status": "ready",
     "generatedBy": null,
-    "createdAt": "2026-08-13T19:55:50.17534792Z",
-    "updatedAt": "2026-08-13T19:55:50.175348292Z",
+    "createdAt": "2026-08-13T20:07:42.229246663Z",
+    "updatedAt": "2026-08-13T20:07:42.229246978Z",
     "assertions": "pm.test(\"Response time < 2000 ms\", function() { if(pm.response.responseTime > 2000) throw new Error(\"Response time \" + pm.response.responseTime + \"ms exceeds 2000ms\"); });",
     "expectedLatencyMs": 2000,
     "category": "PERFORMANCE",
@@ -292,7 +292,7 @@
     "generatedByEmail": "admin@forgecrux.com"
   },
   {
-    "id": "b8a8e618-5f6b-4af6-a895-907cc2335c71",
+    "id": "3f8c1a21-e6c3-42dc-b9e7-5ddb6b8810be",
     "microserviceId": "6a7e0b57254dc050c69997f0",
     "title": "[NEGATIVE] GET /suppliers/{supplierId}",
     "endpoint": "/suppliers/{supplierId}",
@@ -318,8 +318,8 @@
     "testType": "integration",
     "status": "ready",
     "generatedBy": null,
-    "createdAt": "2026-08-13T19:55:50.175366498Z",
-    "updatedAt": "2026-08-13T19:55:50.175366888Z",
+    "createdAt": "2026-08-13T20:07:42.229257163Z",
+    "updatedAt": "2026-08-13T20:07:42.229257564Z",
     "assertions": "pm.test(\"Status code is 400\", function() { if(pm.response.code !== 400) throw new Error(\"Expected 400 but got \" + pm.response.code); });",
     "expectedLatencyMs": null,
     "category": "NEGATIVE",
@@ -327,7 +327,7 @@
     "generatedByEmail": "admin@forgecrux.com"
   },
   {
-    "id": "e1f8f32f-806c-4bd6-a720-faf58d9248ee",
+    "id": "3048025a-db6e-4896-a76f-f12a2841e4fb",
     "microserviceId": "6a7e0b57254dc050c69997f0",
     "title": "[NEGATIVE] GET /suppliers/{supplierId}",
     "endpoint": "/suppliers/{supplierId}",
@@ -353,8 +353,8 @@
     "testType": "integration",
     "status": "ready",
     "generatedBy": null,
-    "createdAt": "2026-08-13T19:55:50.175377024Z",
-    "updatedAt": "2026-08-13T19:55:50.175377452Z",
+    "createdAt": "2026-08-13T20:07:42.229267643Z",
+    "updatedAt": "2026-08-13T20:07:42.229268005Z",
     "assertions": "pm.test(\"Status code is 400\", function() { if(pm.response.code !== 400) throw new Error(\"Expected 400 but got \" + pm.response.code); });",
     "expectedLatencyMs": null,
     "category": "NEGATIVE",
@@ -362,7 +362,7 @@
     "generatedByEmail": "admin@forgecrux.com"
   },
   {
-    "id": "e230881e-71be-44a9-b1b0-5db103abc614",
+    "id": "8d555285-4daf-475d-a898-ba78117d4ee4",
     "microserviceId": "6a7e0b57254dc050c69997f0",
     "title": "[POSITIVE] PUT /suppliers/{supplierId}",
     "endpoint": "/suppliers/{supplierId}",
@@ -388,8 +388,8 @@
     "testType": "unit",
     "status": "ready",
     "generatedBy": null,
-    "createdAt": "2026-08-13T19:55:50.17538619Z",
-    "updatedAt": "2026-08-13T19:55:50.175386596Z",
+    "createdAt": "2026-08-13T20:07:42.229279574Z",
+    "updatedAt": "2026-08-13T20:07:42.229279999Z",
     "assertions": "pm.test(\"Status code is 200\", function() { if(pm.response.code !== 200) throw new Error(\"Expected 200 but got \" + pm.response.code); });",
     "expectedLatencyMs": null,
     "category": "POSITIVE",
@@ -397,7 +397,7 @@
     "generatedByEmail": "admin@forgecrux.com"
   },
   {
-    "id": "c40e299a-8d72-41b4-8858-572604f8fe48",
+    "id": "d7ec6ffa-fab1-43a8-93b5-20b2d461fa93",
     "microserviceId": "6a7e0b57254dc050c69997f0",
     "title": "[PERFORMANCE] PUT /suppliers/{supplierId}",
     "endpoint": "/suppliers/{supplierId}",
@@ -423,8 +423,8 @@
     "testType": "integration",
     "status": "ready",
     "generatedBy": null,
-    "createdAt": "2026-08-13T19:55:50.175396057Z",
-    "updatedAt": "2026-08-13T19:55:50.175396444Z",
+    "createdAt": "2026-08-13T20:07:42.229290799Z",
+    "updatedAt": "2026-08-13T20:07:42.22929123Z",
     "assertions": "pm.test(\"Response time < 2000 ms\", function() { if(pm.response.responseTime > 2000) throw new Error(\"Response time \" + pm.response.responseTime + \"ms exceeds 2000ms\"); });",
     "expectedLatencyMs": 2000,
     "category": "PERFORMANCE",
@@ -432,7 +432,7 @@
     "generatedByEmail": "admin@forgecrux.com"
   },
   {
-    "id": "a8476300-e10a-4533-ba6c-67b3d75814ae",
+    "id": "404ef84a-1502-4baf-a199-ee9a8f514a54",
     "microserviceId": "6a7e0b57254dc050c69997f0",
     "title": "[NEGATIVE] PUT /suppliers/{supplierId}",
     "endpoint": "/suppliers/{supplierId}",
@@ -458,8 +458,8 @@
     "testType": "integration",
     "status": "ready",
     "generatedBy": null,
-    "createdAt": "2026-08-13T19:55:50.175404579Z",
-    "updatedAt": "2026-08-13T19:55:50.175404971Z",
+    "createdAt": "2026-08-13T20:07:42.229298643Z",
+    "updatedAt": "2026-08-13T20:07:42.229298943Z",
     "assertions": "pm.test(\"Status code is 400\", function() { if(pm.response.code !== 400) throw new Error(\"Expected 400 but got \" + pm.response.code); });",
     "expectedLatencyMs": null,
     "category": "NEGATIVE",
@@ -467,7 +467,7 @@
     "generatedByEmail": "admin@forgecrux.com"
   },
   {
-    "id": "1ca72bae-79fb-4ead-94d3-604c7e7e6670",
+    "id": "9676eb8b-7a6c-467b-9a8d-b2226caba5d4",
     "microserviceId": "6a7e0b57254dc050c69997f0",
     "title": "[NEGATIVE] PUT /suppliers/{supplierId}",
     "endpoint": "/suppliers/{supplierId}",
@@ -493,8 +493,8 @@
     "testType": "integration",
     "status": "ready",
     "generatedBy": null,
-    "createdAt": "2026-08-13T19:55:50.175414562Z",
-    "updatedAt": "2026-08-13T19:55:50.175415Z",
+    "createdAt": "2026-08-13T20:07:42.229308963Z",
+    "updatedAt": "2026-08-13T20:07:42.229309288Z",
     "assertions": "pm.test(\"Status code is 400\", function() { if(pm.response.code !== 400) throw new Error(\"Expected 400 but got \" + pm.response.code); });",
     "expectedLatencyMs": null,
     "category": "NEGATIVE",
@@ -502,7 +502,7 @@
     "generatedByEmail": "admin@forgecrux.com"
   },
   {
-    "id": "46d21d25-119e-4b05-abbf-f5fd254d34ae",
+    "id": "374452b5-c88c-4dac-baf2-1a0cf14e0c3a",
     "microserviceId": "6a7e0b57254dc050c69997f0",
     "title": "[POSITIVE] DELETE /suppliers/{supplierId}",
     "endpoint": "/suppliers/{supplierId}",
@@ -528,8 +528,8 @@
     "testType": "unit",
     "status": "ready",
     "generatedBy": null,
-    "createdAt": "2026-08-13T19:55:50.175425052Z",
-    "updatedAt": "2026-08-13T19:55:50.175425477Z",
+    "createdAt": "2026-08-13T20:07:42.229319252Z",
+    "updatedAt": "2026-08-13T20:07:42.229319707Z",
     "assertions": "pm.test(\"Status code is 204\", function() { if(pm.response.code !== 204) throw new Error(\"Expected 204 but got \" + pm.response.code); });",
     "expectedLatencyMs": null,
     "category": "POSITIVE",
@@ -537,7 +537,7 @@
     "generatedByEmail": "admin@forgecrux.com"
   },
   {
-    "id": "97d04941-b4cc-49a3-86b2-82ba2658d804",
+    "id": "b53cf317-d700-4ce6-8e77-cb6293d45d3b",
     "microserviceId": "6a7e0b57254dc050c69997f0",
     "title": "[PERFORMANCE] DELETE /suppliers/{supplierId}",
     "endpoint": "/suppliers/{supplierId}",
@@ -563,8 +563,8 @@
     "testType": "integration",
     "status": "ready",
     "generatedBy": null,
-    "createdAt": "2026-08-13T19:55:50.17543455Z",
-    "updatedAt": "2026-08-13T19:55:50.175435005Z",
+    "createdAt": "2026-08-13T20:07:42.229331129Z",
+    "updatedAt": "2026-08-13T20:07:42.229331573Z",
     "assertions": "pm.test(\"Response time < 2000 ms\", function() { if(pm.response.responseTime > 2000) throw new Error(\"Response time \" + pm.response.responseTime + \"ms exceeds 2000ms\"); });",
     "expectedLatencyMs": 2000,
     "category": "PERFORMANCE",
@@ -572,7 +572,7 @@
     "generatedByEmail": "admin@forgecrux.com"
   },
   {
-    "id": "3b6423fa-0670-435f-98aa-4acb0b2cdd5c",
+    "id": "c669712f-057f-48f7-a842-1be03cac13a7",
     "microserviceId": "6a7e0b57254dc050c69997f0",
     "title": "[NEGATIVE] DELETE /suppliers/{supplierId}",
     "endpoint": "/suppliers/{supplierId}",
@@ -598,8 +598,8 @@
     "testType": "integration",
     "status": "ready",
     "generatedBy": null,
-    "createdAt": "2026-08-13T19:55:50.175441689Z",
-    "updatedAt": "2026-08-13T19:55:50.175442106Z",
+    "createdAt": "2026-08-13T20:07:42.229338517Z",
+    "updatedAt": "2026-08-13T20:07:42.229338841Z",
     "assertions": "pm.test(\"Status code is 400\", function() { if(pm.response.code !== 400) throw new Error(\"Expected 400 but got \" + pm.response.code); });",
     "expectedLatencyMs": null,
     "category": "NEGATIVE",
@@ -607,7 +607,7 @@
     "generatedByEmail": "admin@forgecrux.com"
   },
   {
-    "id": "c0fb3039-1af7-49de-961d-f767f636b6e2",
+    "id": "7a1e69ec-c52c-4f40-9ced-e0f2982d0039",
     "microserviceId": "6a7e0b57254dc050c69997f0",
     "title": "[NEGATIVE] DELETE /suppliers/{supplierId}",
     "endpoint": "/suppliers/{supplierId}",
@@ -633,8 +633,8 @@
     "testType": "integration",
     "status": "ready",
     "generatedBy": null,
-    "createdAt": "2026-08-13T19:55:50.175457589Z",
-    "updatedAt": "2026-08-13T19:55:50.175458079Z",
+    "createdAt": "2026-08-13T20:07:42.229348978Z",
+    "updatedAt": "2026-08-13T20:07:42.229349425Z",
     "assertions": "pm.test(\"Status code is 400\", function() { if(pm.response.code !== 400) throw new Error(\"Expected 400 but got \" + pm.response.code); });",
     "expectedLatencyMs": null,
     "category": "NEGATIVE",
