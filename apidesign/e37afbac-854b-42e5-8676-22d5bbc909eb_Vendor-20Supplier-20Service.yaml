@@ -1,0 +1,385 @@
+openapi: 3.0.3
+info:
+  title: Vendor Supplier Service
+  version: 1.0.0
+  description: |
+    Microservice for onboarding suppliers, tracking contracts, and scoring performance.
+    Supports supplier records, compliance documents, and delivery reliability metrics.
+  contact:
+    name: Procurement Systems Team
+    email: suppliers@example.com
+
+servers:
+  - url: https://api.example.com/v1
+    description: Production
+  - url: http://localhost:8080/v1
+    description: Local development
+
+security: []
+# Explicitly marks this API as public (no authentication required)
+
+tags:
+  - name: Suppliers
+    description: Operations on supplier records
+
+paths:
+  /suppliers:
+    get:
+      tags: [Suppliers]
+      summary: List all suppliers
+      description: Returns a paginated list of suppliers, optionally filtered by category or approval status.
+      operationId: listSuppliers
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+          description: Filter by supply category (e.g., "packaging")
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [PENDING, APPROVED, SUSPENDED, BLACKLISTED]
+          description: Filter by approval status
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+          description: Page number (starts at 1)
+        - name: size
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+          description: Number of items per page
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SupplierListResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "500":
+          $ref: "#/components/responses/InternalError"
+
+    post:
+      tags: [Suppliers]
+      summary: Onboard a new supplier
+      description: Registers a supplier in PENDING status awaiting compliance approval. The `taxId` must be unique.
+      operationId: createSupplier
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSupplierRequest"
+      responses:
+        "201":
+          description: Supplier onboarded successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Supplier"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "409":
+          description: A supplier with this tax identifier already exists
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          $ref: "#/components/responses/InternalError"
+
+  /suppliers/{supplierId}:
+    get:
+      tags: [Suppliers]
+      summary: Get a supplier by ID
+      description: Retrieves the full supplier record including contacts, contract terms, and performance scores.
+      operationId: getSupplierById
+      parameters:
+        - name: supplierId
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Unique supplier identifier (UUID)
+      responses:
+        "200":
+          description: Supplier found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Supplier"
+        "404":
+          description: Supplier not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          $ref: "#/components/responses/InternalError"
+
+    put:
+      tags: [Suppliers]
+      summary: Update an existing supplier
+      description: Updates contact details, payment terms, or approval status. The `taxId` cannot be changed.
+      operationId: updateSupplier
+      parameters:
+        - name: supplierId
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Unique supplier identifier (UUID)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateSupplierRequest"
+      responses:
+        "200":
+          description: Supplier updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Supplier"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalError"
+
+    delete:
+      tags: [Suppliers]
+      summary: Offboard a supplier
+      description: Removes a supplier from the active roster. Suppliers with open purchase orders cannot be offboarded.
+      operationId: deleteSupplier
+      parameters:
+        - name: supplierId
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Unique supplier identifier (UUID)
+      responses:
+        "204":
+          description: Supplier offboarded successfully (no content returned)
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          description: Supplier has open purchase orders
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          $ref: "#/components/responses/InternalError"
+
+components:
+  schemas:
+    Supplier:
+      type: object
+      required:
+        - id
+        - legalName
+        - taxId
+        - status
+      properties:
+        id:
+          type: string
+          description: Unique supplier ID (UUID)
+          example: "v1e2n3d4"
+        legalName:
+          type: string
+          example: "Northwind Packaging Ltd"
+        tradingName:
+          type: string
+          example: "Northwind"
+        taxId:
+          type: string
+          description: Government tax identifier (unique)
+          example: "GB123456789"
+        status:
+          type: string
+          enum: [PENDING, APPROVED, SUSPENDED, BLACKLISTED]
+          example: "APPROVED"
+        categories:
+          type: array
+          items:
+            type: string
+          example: ["packaging", "labels"]
+        primaryContact:
+          $ref: "#/components/schemas/SupplierContact"
+        paymentTermsDays:
+          type: integer
+          example: 45
+        currency:
+          type: string
+          example: "GBP"
+        onTimeDeliveryRate:
+          type: number
+          format: double
+          description: Rolling 90 day on-time delivery percentage
+          example: 96.4
+        qualityScore:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 5
+          example: 4.6
+        contractEndsOn:
+          type: string
+          format: date
+          example: "2027-03-31"
+        onboardedAt:
+          type: string
+          format: date-time
+          example: "2026-02-10T09:00:00Z"
+
+    SupplierContact:
+      type: object
+      properties:
+        name:
+          type: string
+          example: "Priya Sharma"
+        email:
+          type: string
+          format: email
+          example: "priya.sharma@northwind.example"
+        phone:
+          type: string
+          example: "+44-20-7946-0958"
+        role:
+          type: string
+          example: "Account Manager"
+
+    CreateSupplierRequest:
+      type: object
+      required:
+        - legalName
+        - taxId
+        - categories
+      properties:
+        legalName:
+          type: string
+          example: "Northwind Packaging Ltd"
+        tradingName:
+          type: string
+          example: "Northwind"
+        taxId:
+          type: string
+          example: "GB123456789"
+        categories:
+          type: array
+          minItems: 1
+          items:
+            type: string
+          example: ["packaging"]
+        primaryContact:
+          $ref: "#/components/schemas/SupplierContact"
+        paymentTermsDays:
+          type: integer
+          minimum: 0
+          default: 30
+          example: 45
+        currency:
+          type: string
+          default: "USD"
+          example: "GBP"
+
+    UpdateSupplierRequest:
+      type: object
+      properties:
+        tradingName:
+          type: string
+          example: "Northwind Group"
+        status:
+          type: string
+          enum: [PENDING, APPROVED, SUSPENDED, BLACKLISTED]
+          example: "SUSPENDED"
+        categories:
+          type: array
+          items:
+            type: string
+          example: ["packaging", "labels", "pallets"]
+        primaryContact:
+          $ref: "#/components/schemas/SupplierContact"
+        paymentTermsDays:
+          type: integer
+          example: 60
+        contractEndsOn:
+          type: string
+          format: date
+          example: "2028-03-31"
+
+    SupplierListResponse:
+      type: object
+      properties:
+        page:
+          type: integer
+          example: 1
+        size:
+          type: integer
+          example: 20
+        totalElements:
+          type: integer
+          example: 214
+        totalPages:
+          type: integer
+          example: 11
+        content:
+          type: array
+          items:
+            $ref: "#/components/schemas/Supplier"
+
+    ErrorResponse:
+      type: object
+      required:
+        - status
+        - message
+      properties:
+        status:
+          type: integer
+          example: 400
+        errorCode:
+          type: string
+          example: "INVALID_TAX_ID"
+        message:
+          type: string
+          example: "Validation failed: taxId format is not valid for the given country"
+        timestamp:
+          type: string
+          format: date-time
+          example: "2026-08-12T10:00:00Z"
+        path:
+          type: string
+          example: "/v1/suppliers"
+
+  responses:
+    BadRequest:
+      description: Invalid request - the server could not understand the payload or parameters.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    NotFound:
+      description: The requested resource was not found.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    InternalError:
+      description: Internal server error - something went wrong on the server side.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"

@@ -1,0 +1,118 @@
+{
+  "microserviceId": "6a7e0b57254dc050c69997f0",
+  "mocks": [
+    {
+      "id": "5e24a350-2d21-4613-aba9-54a8bebff54a",
+      "microserviceId": "6a7e0b57254dc050c69997f0",
+      "specMetadataId": "6a7e0beae3a11656ce5356e7",
+      "apiSpecName": "Vendor Supplier Service",
+      "name": "mock-vendor-supplier-service",
+      "mockServiceName": "mock-vendor-supplier-service",
+      "mockServerUrl": "https://forgesphere.probestack.io/mock-api/v1/api/mocks/mock-a8357379",
+      "responseLatencyMs": 0,
+      "mockUrl": "mock-a8357379",
+      "isPrivate": true,
+      "delayMs": 0,
+      "requestCount": 0,
+      "createdAt": "2026-08-13T18:25:50.305Z",
+      "updatedAt": "2026-08-13T18:25:50.312Z",
+      "endpoints": [
+        {
+          "id": "7b9c96cd-031a-42c2-95ef-7f5188e660a2",
+          "mockId": "5e24a350-2d21-4613-aba9-54a8bebff54a",
+          "path": "/suppliers",
+          "method": "GET",
+          "responseStatus": 200,
+          "responseHeaders": {
+            "Content-Type": "application/json"
+          },
+          "responseBody": "{\"page\":1,\"size\":20,\"totalElements\":214,\"totalPages\":11,\"content\":[{\"id\":\"v1e2n3d4\",\"legalName\":\"Northwind Packaging Ltd\",\"tradingName\":\"Northwind\",\"taxId\":\"GB123456789\",\"status\":\"APPROVED\",\"categories\":[\"packaging\",\"labels\"],\"primaryContact\":{\"name\":\"Priya Sharma\",\"email\":\"priya.sharma@northwind.example\",\"phone\":\"+44-20-7946-0958\",\"role\":\"Account Manager\"},\"paymentTermsDays\":45,\"currency\":\"GBP\",\"onTimeDeliveryRate\":96.4,\"qualityScore\":4.6,\"contractEndsOn\":\"2027-03-31T00:00:00.000+00:00\",\"onboardedAt\":\"2026-02-10T09:00:00Z\"}]}",
+          "delayMs": 0,
+          "isActive": true,
+          "requestBodySample": null,
+          "validationMode": "NONE",
+          "validationSchema": null,
+          "validateMethod": true,
+          "createdAt": "2026-08-13T18:25:50.337Z",
+          "updatedAt": "2026-08-13T18:25:50.338Z"
+        },
+        {
+          "id": "557025dc-0284-43fb-8771-b20bf6d600c1",
+          "mockId": "5e24a350-2d21-4613-aba9-54a8bebff54a",
+          "path": "/suppliers",
+          "method": "POST",
+          "responseStatus": 201,
+          "responseHeaders": {
+            "Content-Type": "application/json"
+          },
+          "responseBody": "{\"id\":\"v1e2n3d4\",\"legalName\":\"Northwind Packaging Ltd\",\"tradingName\":\"Northwind\",\"taxId\":\"GB123456789\",\"status\":\"APPROVED\",\"categories\":[\"packaging\",\"labels\"],\"primaryContact\":{\"name\":\"Priya Sharma\",\"email\":\"priya.sharma@northwind.example\",\"phone\":\"+44-20-7946-0958\",\"role\":\"Account Manager\"},\"paymentTermsDays\":45,\"currency\":\"GBP\",\"onTimeDeliveryRate\":96.4,\"qualityScore\":4.6,\"contractEndsOn\":\"2027-03-31T00:00:00.000+00:00\",\"onboardedAt\":\"2026-02-10T09:00:00Z\"}",
+          "delayMs": 0,
+          "isActive": true,
+          "requestBodySample": "{\"legalName\":\"Northwind Packaging Ltd\",\"tradingName\":\"Northwind\",\"taxId\":\"GB123456789\",\"categories\":[\"packaging\"],\"primaryContact\":{\"name\":\"Priya Sharma\",\"email\":\"priya.sharma@northwind.example\",\"phone\":\"+44-20-7946-0958\",\"role\":\"Account Manager\"},\"paymentTermsDays\":45,\"currency\":\"GBP\"}",
+          "validationMode": "NONE",
+          "validationSchema": null,
+          "validateMethod": true,
+          "createdAt": "2026-08-13T18:25:50.351Z",
+          "updatedAt": "2026-08-13T18:25:50.351Z"
+        },
+        {
+          "id": "b8f9b55a-f775-4df3-bc75-b04f0d5234fd",
+          "mockId": "5e24a350-2d21-4613-aba9-54a8bebff54a",
+          "path": "/suppliers/{supplierId}",
+          "method": "DELETE",
+          "responseStatus": 204,
+          "responseHeaders": {
+            "Content-Type": "application/json"
+          },
+          "responseBody": "{}",
+          "delayMs": 0,
+          "isActive": true,
+          "requestBodySample": null,
+          "validationMode": "NONE",
+          "validationSchema": null,
+          "validateMethod": true,
+          "createdAt": "2026-08-13T18:25:50.384Z",
+          "updatedAt": "2026-08-13T18:25:50.384Z"
+        },
+        {
+          "id": "e1a95302-5c8f-44ba-b690-803ecf50f79d",
+          "mockId": "5e24a350-2d21-4613-aba9-54a8bebff54a",
+          "path": "/suppliers/{supplierId}",
+          "method": "GET",
+          "responseStatus": 200,
+          "responseHeaders": {
+            "Content-Type": "application/json"
+          },
+          "responseBody": "{\"id\":\"v1e2n3d4\",\"legalName\":\"Northwind Packaging Ltd\",\"tradingName\":\"Northwind\",\"taxId\":\"GB123456789\",\"status\":\"APPROVED\",\"categories\":[\"packaging\",\"labels\"],\"primaryContact\":{\"name\":\"Priya Sharma\",\"email\":\"priya.sharma@northwind.example\",\"phone\":\"+44-20-7946-0958\",\"role\":\"Account Manager\"},\"paymentTermsDays\":45,\"currency\":\"GBP\",\"onTimeDeliveryRate\":96.4,\"qualityScore\":4.6,\"contractEndsOn\":\"2027-03-31T00:00:00.000+00:00\",\"onboardedAt\":\"2026-02-10T09:00:00Z\"}",
+          "delayMs": 0,
+          "isActive": true,
+          "requestBodySample": null,
+          "validationMode": "NONE",
+          "validationSchema": null,
+          "validateMethod": true,
+          "createdAt": "2026-08-13T18:25:50.362Z",
+          "updatedAt": "2026-08-13T18:25:50.362Z"
+        },
+        {
+          "id": "8c440750-ee10-4dc3-b77f-ac0be32e6ee6",
+          "mockId": "5e24a350-2d21-4613-aba9-54a8bebff54a",
+          "path": "/suppliers/{supplierId}",
+          "method": "PUT",
+          "responseStatus": 200,
+          "responseHeaders": {
+            "Content-Type": "application/json"
+          },
+          "responseBody": "{\"id\":\"v1e2n3d4\",\"legalName\":\"Northwind Packaging Ltd\",\"tradingName\":\"Northwind\",\"taxId\":\"GB123456789\",\"status\":\"APPROVED\",\"categories\":[\"packaging\",\"labels\"],\"primaryContact\":{\"name\":\"Priya Sharma\",\"email\":\"priya.sharma@northwind.example\",\"phone\":\"+44-20-7946-0958\",\"role\":\"Account Manager\"},\"paymentTermsDays\":45,\"currency\":\"GBP\",\"onTimeDeliveryRate\":96.4,\"qualityScore\":4.6,\"contractEndsOn\":\"2027-03-31T00:00:00.000+00:00\",\"onboardedAt\":\"2026-02-10T09:00:00Z\"}",
+          "delayMs": 0,
+          "isActive": true,
+          "requestBodySample": "{\"tradingName\":\"Northwind Group\",\"status\":\"SUSPENDED\",\"categories\":[\"packaging\",\"labels\",\"pallets\"],\"primaryContact\":{\"name\":\"Priya Sharma\",\"email\":\"priya.sharma@northwind.example\",\"phone\":\"+44-20-7946-0958\",\"role\":\"Account Manager\"},\"paymentTermsDays\":60,\"contractEndsOn\":\"2028-03-31T00:00:00.000+00:00\"}",
+          "validationMode": "NONE",
+          "validationSchema": null,
+          "validateMethod": true,
+          "createdAt": "2026-08-13T18:25:50.373Z",
+          "updatedAt": "2026-08-13T18:25:50.373Z"
+        }
+      ]
+    }
+  ]
+}
