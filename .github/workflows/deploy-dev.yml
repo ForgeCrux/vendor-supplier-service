@@ -4,8 +4,8 @@ on:
   workflow_dispatch:
   
   push:
-    branches: 
-      - main
+    branches:
+      - feature-dev
 jobs:
   deploy:
     uses: ForgeCrux/pipeline-template/.github/workflows/kong.yaml@main
